@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+:root {
+    --soft-pink: #FDDCDF;
+    --pastel-pink: #8ca6e8;
+    --peach-pink: #AA7C72;
+    --warm-white: #F9FCFD;
+    --light-gray: #DDE1E1;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    color: var(--peach-pink);
+    background-color: var(--warm-white);
+    min-height: 100vh;
+}
+
+::selection {
+    background-color: var(--pastel-pink);
+    color: var(--peach-pink);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--warm-white);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--pastel-pink);
+    border-radius: 999px;
+}
+
+/* Focus styles globales */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(225, 180, 190, 0.6);
+    border-color: transparent;
+}
+
+button {
+    transition: all 0.2s ease;
+}
+
+a {
+    transition: color 0.2s ease;
+}
+
+/* Animaciones */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+}
+
